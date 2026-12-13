@@ -1,312 +1,96 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GonyMan | سامانه جامع گونی</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GonyMan | گونی‌من</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+<body data-step="1">
 
-<body>
+  <header class="top">
+    <div class="logo">GONY<span>MAN</span></div>
+    <ol class="steps" id="steps" aria-label="مراحل"></ol>
+  </header>
 
-    <!-- صفحه اول -->
+  <main>
+    <!-- ۱: خوش‌آمدگویی -->
+    <section class="page" id="page1">
+      <div class="mascot" id="mascot"></div>
+      <h1>به دنیای گونی‌من خوش آمدید!</h1>
+      <p class="lead">آماده‌ای گونی اختصاصی خودت را تحویل بگیری؟</p>
+      <div class="answers">
+        <button type="button" class="btn yes" id="yesBtn">بله</button>
+        <button type="button" class="btn no" id="noBtn">نه</button>
+      </div>
+      <p class="fun" id="funMessage" aria-live="polite"></p>
+      <p class="count">تعداد «نه» گفتن‌ها: <b id="noCount">۰</b></p>
+      <p class="credit">سازنده: <span dir="ltr">@Mahzoun_128</span></p>
+    </section>
 
-    <header id="page1Header">
-        <div class="logo">GONY<span>MAN</span></div>
-        <div class="system-name">سامانه جامع ثبت درخواست گونی</div>
-    </header>
+    <!-- ۲: رنگ -->
+    <section class="page" id="page2" hidden>
+      <h1>رنگ گونیتو انتخاب کن ببم جان</h1>
+      <div class="colors" id="colors"></div>
+      <p class="picked" id="colorMessage" aria-live="polite">هنوز رنگی انتخاب نکردی!</p>
+      <nav class="nav">
+        <button type="button" class="btn ghost" data-go="1">بازگشت</button>
+        <button type="button" class="btn primary" data-go="3" id="toGarage">برو به گاراژ</button>
+      </nav>
+    </section>
 
-    <main class="container" id="page1">
+    <!-- ۳: گاراژ -->
+    <section class="page" id="page3" hidden>
+      <h1>گاراژ تیونینگ گونی‌من</h1>
+      <p class="lead">ناوگان گشت شهر گونی در خدمت شماست</p>
+      <div class="cars" id="cars"></div>
+      <div class="stage" id="stage"></div>
+      <div class="parts" id="parts"></div>
+      <nav class="nav">
+        <button type="button" class="btn ghost" data-go="2">بازگشت</button>
+        <button type="button" class="btn ghost" id="resetBtn">حالت اولیه</button>
+        <button type="button" class="btn primary" data-go="4">صدور شناسنامه</button>
+      </nav>
+    </section>
 
-        <div class="badge">سامانه رسمی پذیرش درخواست</div>
-
-        <div class="thanks-box">
-            <p>با تشکر ویژه از جنده ی عزیزم که در حین انجام پروژه بهم انرژی میداد ❤️</p>
-
-            <strong>@Mahzoun_128</strong>
-
-            <p>
-                شماره تماس:
-                <a href="tel:+989191448630">989191448630</a>
-            </p>
+    <!-- ۴: شناسنامه -->
+    <section class="page" id="page4" hidden>
+      <label class="name-field">اسم گونیت چیه؟
+        <input type="text" id="nameInput" maxlength="30" autocomplete="off">
+      </label>
+      <article class="idcard" id="idcard">
+        <header>
+          <h1>شناسنامه رسمی گونی‌من</h1>
+          <small>جمهوری مستقل گونی‌ها • کاملاً غیرجدی</small>
+        </header>
+        <div class="id-body">
+          <div class="id-photo" id="idPhoto"></div>
+          <dl id="idFields"></dl>
         </div>
+        <div class="id-car" id="idCar"></div>
+        <p class="id-quote" id="idQuote"></p>
+        <div class="stamp">تأیید شد<br>(احتمالاً)</div>
+      </article>
+      <nav class="nav">
+        <button type="button" class="btn ghost" data-go="3">بازگشت</button>
+        <button type="button" class="btn ghost" id="printBtn">چاپ</button>
+        <button type="button" class="btn ghost" id="saveBtn">ذخیره تصویر</button>
+        <button type="button" class="btn primary" data-go="5">شروع مأموریت</button>
+      </nav>
+    </section>
 
-        <h1>به سامانه GonyMan خوش آمدید</h1>
+    <!-- ۵: شمارش معکوس -->
+    <section class="page" id="page5" hidden>
+      <h1>زمان باقی‌مانده تا پایان مأموریت گونی!</h1>
+      <div class="ring" id="ring"><time id="timer" dir="ltr">30:00</time></div>
+      <p class="fun" id="timerMessage" aria-live="polite"></p>
+      <nav class="nav">
+        <button type="button" class="btn ghost" data-go="4">بازگشت به شناسنامه</button>
+        <button type="button" class="btn primary" id="restartBtn">ساختن گونی جدید</button>
+      </nav>
+    </section>
+  </main>
 
-        <p class="description">
-            جهت آغاز فرآیند ثبت درخواست، لطفاً به سؤال زیر پاسخ دهید.
-        </p>
-
-        <div class="question-box">
-
-            <h2>سطلی فنی یا نه؟</h2>
-
-            <div class="buttons">
-                <button id="yesBtn">بله، هستم</button>
-                <button id="noBtn">خیر، نیستم</button>
-            </div>
-
-        </div>
-
-        <p class="footer-note">
-            کلیه حقوق این سامانه محفوظ است.
-        </p>
-
-    </main>
-
-
-    <!-- صفحه دوم -->
-
-    <main class="container" id="page2" style="display: none;">
-
-        <div class="badge">مرحله دوم ثبت درخواست</div>
-
-        <h1>عموی عزیزمان اژه ای سلام رساندند</h1>
-
-        <p class="description">
-            هویت شما با موفقیت تأیید شد.
-        </p>
-
-        <div class="question-box">
-
-            <h2>وقتشه رنگ گونیتو انتخاب کنی ببم جان</h2>
-
-            <!-- کارت های انتخاب رنگ -->
-
-            <div class="colors-container" id="colorsContainer">
-
-                <div class="color-card" data-color="قرمز">
-                    <img src="images/red.jpg" alt="گونی قرمز">
-                    <p>قرمز</p>
-                </div>
-
-                <div class="color-card" data-color="آبی">
-                    <img src="images/blue.jpg" alt="گونی آبی">
-                    <p>آبی</p>
-                </div>
-
-                <div class="color-card" data-color="سبز">
-                    <img src="images/green.jpg" alt="گونی سبز">
-                    <p>سبز</p>
-                </div>
-
-                <div class="color-card" data-color="زرد">
-                    <img src="images/yellow.jpg" alt="گونی زرد">
-                    <p>زرد</p>
-                </div>
-
-                <div class="color-card" data-color="نارنجی">
-                    <img src="images/orange.jpg" alt="گونی نارنجی">
-                    <p>نارنجی</p>
-                </div>
-
-                <div class="color-card" data-color="بنفش">
-                    <img src="images/purple.jpg" alt="گونی بنفش">
-                    <p>بنفش</p>
-                </div>
-
-                <div class="color-card" data-color="صورتی">
-                    <img src="images/pink.jpg" alt="گونی صورتی">
-                    <p>صورتی</p>
-                </div>
-
-                <div class="color-card" data-color="قهوه‌ای">
-                    <img src="images/brown.jpg" alt="گونی قهوه‌ای">
-                    <p>قهوه‌ای</p>
-                </div>
-
-                <div class="color-card" data-color="مشکی">
-                    <img src="images/black.jpg" alt="گونی مشکی">
-                    <p>مشکی</p>
-                </div>
-
-                <div class="color-card" data-color="سفید">
-                    <img src="images/white.jpg" alt="گونی سفید">
-                    <p>سفید</p>
-                </div>
-
-                <div class="color-card" data-color="فیروزه‌ای">
-                    <img src="images/turquoise.jpg" alt="گونی فیروزه‌ای">
-                    <p>فیروزه‌ای</p>
-                </div>
-
-                <div class="color-card" data-color="طلایی">
-                    <img src="images/gold.jpg" alt="گونی طلایی">
-                    <p>طلایی</p>
-                </div>
-
-            </div>
-
-            <!-- دکمه ثبت درخواست -->
-
-            <button id="submitRequestBtn" class="submit-btn">
-                ثبت درخواست
-            </button>
-
-            <p id="requestMessage"></p>
-
-        </div>
-
-        <p class="footer-note">
-            کلیه حقوق این سامانه محفوظ است.
-        </p>
-
-    </main>
-
-
-    <!-- فایل جاوااسکریپت -->
-
-    <script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
-
-<!-- صفحه سوم: تیونینگ -->
-
-<main class="container tuning-container" id="page3" style="display: none;">
-
-    <div class="badge">GONYMAN TUNING GARAGE</div>
-
-    <h1>گاراژ تیونینگ گونی‌من</h1>
-
-    <p class="description">
-        خودروی مورد علاقه‌ات را انتخاب کن و تغییرش بده!
-    </p>
-
-    <!-- انتخاب خودرو -->
-
-    <section class="tuning-section">
-
-        <h2>🚘 انتخاب خودرو</h2>
-
-        <div class="car-list">
-
-            <div class="car-card" data-car="car1">
-                <img src="images/cars/car1.jpg" alt="خودروی اول">
-                <p>خودروی گشت شماره ۱</p>
-            </div>
-
-            <div class="car-card" data-car="car2">
-                <img src="images/cars/car2.jpg" alt="خودروی دوم">
-                <p>خودروی گشت شماره ۲</p>
-            </div>
-
-            <div class="car-card" data-car="car3">
-                <img src="images/cars/car3.jpg" alt="خودروی سوم">
-                <p>خودروی گشت شماره ۳</p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- پیش نمایش خودرو -->
-
-    <section class="tuning-section">
-
-        <h2>🛠️ پیش‌نمایش تیونینگ</h2>
-
-        <div class="car-preview" id="carPreview">
-
-            <img
-                id="mainCarImage"
-                src="images/cars/car1.jpg"
-                alt="خودروی انتخاب شده"
-            >
-
-            <div id="carPartsLayer"></div>
-
-            <div id="carStickersLayer"></div>
-
-        </div>
-
-        <button id="resetTuningBtn">
-            بازگشت به حالت اولیه
-        </button>
-
-    </section>
-
-
-    <!-- تجهیزات -->
-
-    <section class="tuning-section">
-
-        <h2>⚙️ تجهیزات تیونینگ</h2>
-
-        <div class="parts-list" id="partsList">
-
-            <div class="part-card" data-part="wheel">
-                <img src="images/parts/wheel.png" alt="رینگ">
-                <p>رینگ</p>
-            </div>
-
-            <div class="part-card" data-part="spoiler">
-                <img src="images/parts/spoiler.png" alt="بال عقب">
-                <p>بال عقب</p>
-            </div>
-
-            <div class="part-card" data-part="bumper">
-                <img src="images/parts/bumper.png" alt="سپر">
-                <p>سپر</p>
-            </div>
-
-            <div class="part-card" data-part="light">
-                <img src="images/parts/light.png" alt="چراغ">
-                <p>چراغ</p>
-            </div>
-
-            <div class="part-card" data-part="hood">
-                <img src="images/parts/hood.png" alt="کاپوت">
-                <p>کاپوت</p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- استیکرها -->
-
-    <section class="tuning-section">
-
-        <h2>🎨 استیکرها</h2>
-
-        <div class="sticker-categories">
-
-            <button class="sticker-tab" data-category="political">
-                تاریخی و سیاسی
-            </button>
-
-            <button class="sticker-tab" data-category="iranian">
-                ایرانی
-            </button>
-
-            <button class="sticker-tab" data-category="organizational">
-                سازمانی
-            </button>
-
-            <button class="sticker-tab" data-category="fun">
-                طنز و سرگرمی
-            </button>
-
-        </div>
-
-        <div class="stickers-list" id="stickersList">
-
-            <!-- استیکرها با جاوااسکریپت بارگذاری می‌شوند -->
-
-        </div>
-
-    </section>
-
-
-    <button id="saveTuningBtn" class="submit-btn">
-        ذخیره طرح نهایی
-    </button>
-
-    <p id="tuningMessage"></p>
-
-</main>

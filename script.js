@@ -231,7 +231,7 @@ async function saveCardImage() {
   x.direction = "rtl"; x.textAlign = "center"; x.fillStyle = "#2f2a1f";
   const font = (size, bold = true) => x.font = `${bold ? "bold " : ""}${size}px Tahoma, Arial, sans-serif`;
   font(44); x.fillText("شناسنامه رسمی گونی‌من", 500, 105);
-  font(22, false); x.fillText("جمهوری مستقل گونی‌ها • کاملاً غیرجدی", 500, 148);
+  font(22, false); x.fillText("جمهوری اسلامی ایران •", 500, 148);
   x.drawImage(sack, 70, 195, 230, 268);
   x.textAlign = "right";
   fields.forEach(([k, v], i) => {
